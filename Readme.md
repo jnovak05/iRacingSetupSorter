@@ -1,53 +1,20 @@
+iRacing Master Setup Sorter automatically organizes loose and downloaded .sto setup files into clean, official iRacing car and track folders so you don't have to sort them manually.
 
-$dir = "$env:USERPROFILE\Desktop"
-Set-Location -LiteralPath $dir
+What It Does
+Automatic Pre-Sort Zip Backup: Before touching or moving any files, it creates a full timestamped .zip backup (setups_backup_YYYYMMDD_HHmmss.zip) of your existing setups folder right inside Documents\iRacing\setups so your original files are always safe.
 
-$srcPath = Join-Path $dir "iRacingSetupSorter.cs"
-$outExe  = Join-Path $dir "iRacingSetupSorter.exe"
-$icoPath = Join-Path $dir "app.ico"
+Auto-Sorts From Downloads & Setups: Scans Downloads and your setups folder, extracts .sto files from .zip packs, and moves each setup into the right car and track folder.
 
-$lines = Get-Content -LiteralPath $srcPath
-$lastBraceIdx = -1
-for ($i = $lines.Count - 1; $i -ge 0; $i--) {
-    if ($lines[$i].Trim() -eq "}") {
-        $lastBraceIdx = $i
-        break
-    }
-}
-if ($lastBraceIdx -ge 0) {
-    $lines[0..$lastBraceIdx] | Set-Content -LiteralPath $srcPath -Encoding UTF8
-}
+Smart File & .sto Inspection: Identifies the car and track from the filename—and if the filename is vague, reads inside the .sto file itself to find where it belongs.
 
-$fwDir = "$env:WINDIR\Microsoft.NET\Framework64\v4.0.30319"
-if (-not (Test-Path -LiteralPath "$fwDir\csc.exe")) {
-    $fwDir = "$env:WINDIR\Microsoft.NET\Framework\v4.0.30319"
-}
-$csc    = Join-Path $fwDir "csc.exe"
-$wpfDir = Join-Path $fwDir "WPF"
+Official Track Cleanup & Merging: Standardizes track names and nicknames (like Watkins Glen, Atlanta, Road America, Auto Club, etc.) into official iRacing folder names and merges duplicate track folders into one.
 
-$refs = @(
-    (Join-Path $fwDir "System.dll"),
-    (Join-Path $fwDir "System.Core.dll"),
-    (Join-Path $fwDir "System.Drawing.dll"),
-    (Join-Path $fwDir "System.Web.Extensions.dll"),
-    (Join-Path $fwDir "System.IO.Compression.dll"),
-    (Join-Path $fwDir "System.IO.Compression.FileSystem.dll"),
-    (Join-Path $fwDir "System.Xaml.dll"),
-    (Join-Path $wpfDir "PresentationCore.dll"),
-    (Join-Path $wpfDir "PresentationFramework.dll"),
-    (Join-Path $wpfDir "WindowsBase.dll")
-)
+Optional Season Subfolders: Lets you organize setups either as Car \ Track or Car \ Track \ Season (e.g., 26S1) with a single toggle.
 
-$argsList = @(
-    "/nologo",
-    "/target:winexe",
-    "/out:`"$outExe`"",
-    ("/r:" + ($refs -join ","))
-)
+Duplicate & Empty Folder Cleanup: Skips or renames duplicates safely (automatically removing exact identical copies) and cleans up empty or leftover year folders (2008, 2022, etc.).
 
-if (Test-Path -LiteralPath $icoPath) {
-    $argsList += "/win32icon:`"$icoPath`""
-}
+Auto-Watch Mode: Can run in the background and automatically sort new .sto files the moment you download or save them.
 
-$argsList += "`"$srcPath`""
-& $csc $argsList
+Unmatched File Mover & Custom Rules: Shows any files that couldn't be matched automatically so you can bulk-move them and save custom keyword rules for future sorts.
+
+Dry Run & One-Click Undo: Preview changes before running with Dry Run, or roll back your last sort in one click.
