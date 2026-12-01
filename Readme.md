@@ -1,3 +1,4 @@
+![iRacing Master Setup Sorter v2.7](github image for irss.jpg)
 iRacing Master Setup Sorter automatically organizes loose and downloaded .sto setup files into clean, official iRacing car and track folders so you don't have to sort them manually.
 
 What It Does
