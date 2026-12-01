@@ -1,4 +1,6 @@
 ![iRacing Master Setup Sorter v2.7](banner.jpg)
+### Main Features
+![v2.7 Feature Overview](assets/running.jpg)
 iRacing Master Setup Sorter automatically organizes loose and downloaded .sto setup files into clean, official iRacing car and track folders so you don't have to sort them manually.
 
 What It Does
@@ -19,3 +21,7 @@ Auto-Watch Mode: Can run in the background and automatically sort new .sto files
 Unmatched File Mover & Custom Rules: Shows any files that couldn't be matched automatically so you can bulk-move them and save custom keyword rules for future sorts.
 
 Dry Run & One-Click Undo: Preview changes before running with Dry Run, or roll back your last sort in one click.
+![v2.7 Feature Overview](assets/before.jpg)
+![v2.7 Feature Overview](assets/after.jpg)
+![v2.7 Feature Overview](assets/result.jpg)
+![v2.7 Feature Overview](assets/unmatched.jpg)
